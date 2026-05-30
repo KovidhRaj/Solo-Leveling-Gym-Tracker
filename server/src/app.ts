@@ -18,7 +18,7 @@ app.use('/uploads', express.static('uploads'));
 
 //middleware
 app.use(express.json());
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+app.use(cors({ origin: ['http://localhost:5173', 'https://gym.kovidev.dpdns.org', 'http://gym.kovidev.dpdns.org'], credentials: true }));
 app.use(morgan('dev'));
 app.use(cookieParser());
 
