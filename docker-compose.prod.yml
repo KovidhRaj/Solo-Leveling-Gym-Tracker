@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hunter
+      POSTGRES_PASSWORD: arise
+      POSTGRES_DB: sologym
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  server:
+    build: ./server
+    environment:
+      DATABASE_URL: "postgresql://hunter:arise@db:5432/sologym?schema=public"
+      JWT_SECRET: "change-this-to-a-real-secret"
+      SERVER_PORT: 3002
+    ports:
+      - "3002:3002"
+    depends_on:
+      - db
+    restart: always
+
+  client:
+    build: ./client
+    ports:
+      - "5173:4173"
+    depends_on:
+      - server
+    restart: always
+
+volumes:
+  pgdata:
